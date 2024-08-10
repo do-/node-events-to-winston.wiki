@@ -63,6 +63,19 @@ If the `elapsed` option is set for the event, `info.elapsed` is the number of mi
 ## `event`
 This property is always set as the copy of the `event`'s name.
 
+# Default configuration
+A `Tracker` instance may be created without any configuration at all: with only `emitter` and `logger` parameters. In this case, the [`getDefaultEvents ()`](https://github.com/do-/node-events-to-winston/wiki/Tracker#getdefaultevents-) result will be used, that is
+```
+{
+  error: {
+    level: 'error', 
+    message: error => error.stack, 
+    details: error => error
+  },
+}
+```
+So, at least the `error` event will be tracked.
+
 # `id` auto discovery
 While the tracker's `id` may be set explicitly as a constructor option, it can also be computed based on the observable `emitter`. To make it possible, the `emitter` may publish properties named:
 * `[Tracker.LOGGING_ID]`: some scalar identifier value;

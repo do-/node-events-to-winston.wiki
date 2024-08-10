@@ -39,5 +39,11 @@ tracker.listen ()
 ```
 # Info objects
 As previously stated, for each incoming event mentioned in the configuration, `Tracker` produces an _info object_ according to `winston`'s conventions. This section describes individual properties of these objects.
+
 ## `level`
 This mandatory property is copied from the `event`'s configuration. Each event may by logged at a fixed level or not logged at all.
+
+## `message`
+By default, is copied from the event name. Or the `message` option can be configured:
+* as a string or
+* as a function which is called with the event's payload as the argument and the underlying event emitter as `this`.

@@ -83,6 +83,18 @@ The explicit redefinition, partial or complete, is always available.
 # `emitter`'s own configuration
 The `emitter` to be observed may not only supply events, but also declare which events are to be logged and how: by exposing the special property `[Tracker.LOGGING_EVENTS]` (its name is a Symbol available as a `Tracker` class' static member).
 
+Example:
+```js
+class MyClass extends EventEmitter {
+  get [Tracker.LOGGING_EVENTS] () {
+    return {
+      start:  {level: 'info'},
+      finish: {level: 'info', elapsed: true},
+    }
+  }
+}
+```
+
 # `id` auto discovery
 While the tracker's `id` may be set explicitly as a constructor option, it can also be computed based on the observable `emitter`. To make it possible, the `emitter` may publish properties named:
 * `[Tracker.LOGGING_ID]`: some scalar identifier value;

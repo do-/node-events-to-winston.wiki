@@ -64,4 +64,6 @@ If the `elapsed` option is set for the event, `info.elapsed` is the number of mi
 This property is always set as the copy of the `event`'s name.
 
 # `label` auto discovery
-While the tracker's `label` may be set explicitly as a constructor option, it can also be computed based on the observable `emitter`.
+While the tracker's `label` may be set explicitly as a constructor option, it can also be computed based on the observable `emitter`. To make it possible, the `emitter` may publish properties named:
+* `[Tracker.LOGGING_ID]`: some scalar identifier value;
+* `[Tracker.LOGGING_PARENT]`: the optional reference to a parent object.

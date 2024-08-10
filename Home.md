@@ -26,4 +26,7 @@ const tracker = new Tracker (emitter, logger, {
 //, sep: '/'
 })
 
+tracker.listen ()
+
+// tracker.unlisten ()
 ```

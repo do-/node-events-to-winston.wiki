@@ -47,3 +47,6 @@ This mandatory property is copied from the `event`'s configuration. Each event m
 By default, is copied from the event name. Or the `message` option can be configured:
 * as a string or
 * as a function which is called with the event's payload as the argument and the underlying event emitter as `this`.
+
+## `details`
+If the `details` option is configured, it must be a function, called the same way as for `message`. Its result, set as `info.details` is presumed to be an object to be used with advanced formatters.

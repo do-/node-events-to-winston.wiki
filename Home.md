@@ -67,3 +67,5 @@ This property is always set as the copy of the `event`'s name.
 While the tracker's `label` may be set explicitly as a constructor option, it can also be computed based on the observable `emitter`. To make it possible, the `emitter` may publish properties named:
 * `[Tracker.LOGGING_ID]`: some scalar identifier value;
 * `[Tracker.LOGGING_PARENT]`: the optional reference to a parent object.
+
+If the `label` is not set, but `emitter [Tracker.LOGGING_ID]` is, the `Tracker` constructor goes through the `[Tracker.LOGGING_PARENT]` inheritance, constructs the `path` array, joins it with the `sep` option (`'/'` by default) and finally sets as `label`.

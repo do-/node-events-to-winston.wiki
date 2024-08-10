@@ -37,3 +37,5 @@ tracker.listen ()
 
 // tracker.unlisten ()
 ```
+# Info objects
+As previously stated, for each incoming event mentioned in the configuration, `Tracker` produces an _info object_ according to `winston`'s conventions.  

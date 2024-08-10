@@ -38,4 +38,6 @@ tracker.listen ()
 // tracker.unlisten ()
 ```
 # Info objects
-As previously stated, for each incoming event mentioned in the configuration, `Tracker` produces an _info object_ according to `winston`'s conventions.  
+As previously stated, for each incoming event mentioned in the configuration, `Tracker` produces an _info object_ according to `winston`'s conventions. This section describes individual properties of these objects.
+## `level`
+This mandatory property is copied from the `event`'s configuration. Each event may by logged at a fixed level or not logged at all.

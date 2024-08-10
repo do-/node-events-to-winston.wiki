@@ -16,7 +16,8 @@ const tracker = new Tracker (emitter, logger, {
   events: {
     progress: {
       level: 'info',
-//    message: 'progress' // by default
+//    message: 'progress', // by default, equals to the event name
+//    message: function (payload) {return `${this.id}: ${payload}%`}, // `this` is myEventEmitter
     }
   }
 })

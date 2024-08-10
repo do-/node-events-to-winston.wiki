@@ -31,5 +31,7 @@ const tracker = new Tracker (emitter, logger, {
 
 tracker.listen ()
 
+// myEventEmitter.emit ('progress', 42)
+
 // tracker.unlisten ()
 ```

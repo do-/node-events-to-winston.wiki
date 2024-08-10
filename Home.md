@@ -25,9 +25,11 @@ const tracker = new Tracker (emitter, logger, {
     progress: {
       level: 'info',
 //    message: 'progress', // by default, equals to the event name
-//    message: function (payload) {return `${this.id}: ${payload}%`},        // `this` is myEventEmitter
-//    details: function (payload) {return {id: this.id, progress: payload}}, // to set `info.details`
 //    elapsed: true,       // to set `info.elapsed`: ms since the `tracker` creation
+  // properties may be computable, `this` is myEventEmitter
+//    level:   function (payload) {return this.status == 10 && payload < 50 ? 'notice' : 'info'},
+//    message: function (payload) {return `${this.id}: ${payload}%`},
+//    details: function (payload) {return {id: this.id, progress: payload}},
     }
   }
 //, maxPathLength: 100

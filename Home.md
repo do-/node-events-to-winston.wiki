@@ -74,7 +74,9 @@ A `Tracker` instance may be created without any configuration at all: with only 
   },
 }
 ```
-So, at least the `error` event will be tracked.
+If the `events` option is set explicitly, but lacks any mention of `'error'`, the default configuration is silently added.
+
+So, at least [`'error'` events](https://nodejs.org/docs/latest/api/events.html#error-events) are tracked anyway (which makes sense due to their special properties, like the ability to shut down the entire runtime).
 
 # `id` auto discovery
 While the tracker's `id` may be set explicitly as a constructor option, it can also be computed based on the observable `emitter`. To make it possible, the `emitter` may publish properties named:

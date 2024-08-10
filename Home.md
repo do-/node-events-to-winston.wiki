@@ -78,6 +78,8 @@ If the `events` option is set explicitly, but lacks any mention of `'error'`, th
 
 So, at least [`'error'` events](https://nodejs.org/docs/latest/api/events.html#error-events) are tracked anyway (which makes sense due to their special properties, like the ability to shut down the entire runtime).
 
+If, by any reason, it doesn't match the application developer's intentions, the explicit redefinition is always available.
+
 # `id` auto discovery
 While the tracker's `id` may be set explicitly as a constructor option, it can also be computed based on the observable `emitter`. To make it possible, the `emitter` may publish properties named:
 * `[Tracker.LOGGING_ID]`: some scalar identifier value;

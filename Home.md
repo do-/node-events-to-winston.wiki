@@ -38,7 +38,7 @@ tracker.listen ()
 
 // tracker.unlisten ()
 ```
-# Info objects
+# Info objects' properties, tracker settings
 As previously stated, for each incoming event mentioned in the configuration, `Tracker` produces an _info object_ according to `winston`'s conventions. This section describes individual properties of these objects.
 
 ## `level`
@@ -49,14 +49,14 @@ By default, is copied from the event name. Or the `message` option can be config
 * as a string or
 * as a function which is called with the event's payload as the argument and the underlying event emitter as `this`.
 
-## `details`
-If the `details` option is configured, it must be a function, called the same way as for `message`. Its result, set as `info.details` is presumed to be an object to be used with advanced formatters.
-
 ## `label`
 If set, this global tracker option is copied into each info object. It's presumed to be some observable emitter's unique ID.
 
-## `event`
-This property is always set as the copy of the `event`'s name.
+## `details`
+If the `details` option is configured, it must be a function, called the same way as for `message`. Its result, set as `info.details` is presumed to be an object to be used with advanced formatters.
 
 ## `elapsed`
 If the `elapsed` option is set for the event, `info.elapsed` is the number of milliseconds since the tracker instance was created.
+
+## `event`
+This property is always set as the copy of the `event`'s name.

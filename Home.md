@@ -68,8 +68,10 @@ While the tracker's `label` may be set explicitly as a constructor option, it ca
 * `[Tracker.LOGGING_ID]`: some scalar identifier value;
 * `[Tracker.LOGGING_PARENT]`: the optional reference to a parent object.
 
-If the `label` is not set, but `emitter [Tracker.LOGGING_ID]` is, the `Tracker` constructor goes through the `[Tracker.LOGGING_PARENT]` inheritance, constructs the `path` array, joins it with the `sep` option (`'/'` by default) and finally sets as `label`. Example:
-```
+If the `label` is not set, but `emitter [Tracker.LOGGING_ID]` is, the `Tracker` constructor goes through the `[Tracker.LOGGING_PARENT]` inheritance, constructs the `path` array, joins it with the `sep` option (`'/'` by default) and finally sets as `label`. 
+
+Example:
+```js
 const service = {}
 service [Tracker.LOGGING_ID] = 'mySvc'
 
@@ -79,4 +81,22 @@ request [Tracker.LOGGING_ID] = '8faa4e0e-d079-4c80-2200-a4a6fc702535'
 
 const tracker = new Tracker (request, logger)
 // tracker.label = 'mySvc/8faa4e0e-d079-4c80-2200-a4a6fc702535'
+```
+
+Classes using this `events-to-winston`'s feature should define accessor methods like
+
+```js
+class MyService {
+  get [Tracker.LOGGING_ID] {
+    return this.name
+  }
+}
+class MyServiceRequest {
+  get [Tracker.LOGGING_PARENT] {
+    return this.service
+  }
+  get [Tracker.LOGGING_ID] {
+    return this.uuid
+  }
+}
 ```

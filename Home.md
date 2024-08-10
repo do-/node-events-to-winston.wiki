@@ -1,8 +1,8 @@
 `events-to-winston` is a tool for observing an arbitrary [`EventEmitter`](https://nodejs.org/docs/latest/api/events.html) with a given [`winston`](https://github.com/winstonjs/winston) logger.
 
-This module exposes the configurable `Tracker` class. Its instance listens to the defined set of events of an `emitter`, transforms them to `winston`'s [_info objects_](https://github.com/winstonjs/winston?tab=readme-ov-file#streams-objectmode-and-info-objects) which are fed to a `logger`.
+This module exposes the configurable `Tracker` class. Each its instance listens to events of a given `emitter` and transforms some of them to `winston`'s [_info objects_](https://github.com/winstonjs/winston?tab=readme-ov-file#streams-objectmode-and-info-objects), which are immediately fed to the specified `logger`.
 
-Multiple `Tracker` instances can use the same `logger`, but each of them must observe its own `emitter`.
+One `logger` can be shared across multiple `Tracker` instances, but each of them must observe its own, distinct `emitter`.
 
 # Installation
 ```sh

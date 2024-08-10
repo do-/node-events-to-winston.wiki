@@ -12,6 +12,9 @@ const {Tracker} = require ('events-to-winston')
 // const logger = winston.createLogger (...)
 // const myEventEmitter = new MyEventEmitterClass (...)
 
+// myEventEmitter [Tracker.LOGGING_ID] = 1
+// myEventEmitter [Tracker.LOGGING_PARENT] = someParentObject // with `Tracker.LOGGING_ID` set
+
 const tracker = new Tracker (emitter, logger, {
   events: {
     progress: {

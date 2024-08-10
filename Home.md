@@ -7,4 +7,18 @@ npm install events-to-winston
 
 # Usage
 ```js
+const {Tracker} = require ('events-to-winston')
+
+// const logger = winston.createLogger (...)
+// const myEventEmitter = new MyEventEmitterClass (...)
+
+const tracker = new Tracker (emitter, logger, {
+  events: {
+    progress: {
+      level: 'info',
+//    message: 'progress' // by default
+    }
+  }
+})
+
 ```

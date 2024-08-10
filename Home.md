@@ -83,7 +83,7 @@ const tracker = new Tracker (request, logger)
 // tracker.label = 'mySvc/8faa4e0e-d079-4c80-2200-a4a6fc702535'
 ```
 
-Classes using this `events-to-winston`'s feature should define accessor methods like
+Instead of direct injection, classes using this `events-to-winston`'s feature should define accessor methods like
 
 ```js
 class MyService {

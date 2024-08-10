@@ -53,3 +53,6 @@ If the `details` option is configured, it must be a function, called the same wa
 
 ## `event`
 This property is always set as the copy of the `event`'s name.
+
+## `elapsed`
+If the `elapsed` option is set for the event, `info.elapsed` is the number of milliseconds since the tracker instance was created.

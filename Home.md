@@ -20,7 +20,7 @@ const {Tracker} = require ('events-to-winston')
 // myEventEmitter [Tracker.LOGGING_PARENT] = someParentObject // with `Tracker.LOGGING_ID` set
 
 const tracker = new Tracker (emitter, logger, {
-//label: `process #${emitter.id}`, 
+//id: `process #${emitter.id}`, 
   events: {
     progress: {
       level: 'info',
@@ -51,7 +51,7 @@ By default, is copied from the event name. Or the `message` option can be config
 * as a string or
 * as a function which is called with the event's payload as the argument and the underlying event emitter as `this`.
 
-## `label`
+## `id`
 If set, this global tracker option is copied into each info object. It's presumed to be some observable emitter's unique ID.
 
 ## `details`
@@ -63,12 +63,12 @@ If the `elapsed` option is set for the event, `info.elapsed` is the number of mi
 ## `event`
 This property is always set as the copy of the `event`'s name.
 
-# `label` auto discovery
-While the tracker's `label` may be set explicitly as a constructor option, it can also be computed based on the observable `emitter`. To make it possible, the `emitter` may publish properties named:
+# `id` auto discovery
+While the tracker's `id` may be set explicitly as a constructor option, it can also be computed based on the observable `emitter`. To make it possible, the `emitter` may publish properties named:
 * `[Tracker.LOGGING_ID]`: some scalar identifier value;
 * `[Tracker.LOGGING_PARENT]`: the optional reference to a parent object.
 
-If the `label` is not set, but `emitter [Tracker.LOGGING_ID]` is, the `Tracker` constructor goes through the `[Tracker.LOGGING_PARENT]` inheritance, constructs the `path` array, joins it with the `sep` option (`'/'` by default) and finally sets as `label`. 
+If the `id` is not set, but `emitter [Tracker.LOGGING_ID]` is, the `Tracker` constructor goes through the `[Tracker.LOGGING_PARENT]` inheritance, constructs the `path` array, joins it with the `sep` option (`'/'` by default) and finally sets as `id`. 
 
 Example:
 ```js
@@ -80,7 +80,7 @@ request [Tracker.LOGGING_PARENT] = service
 request [Tracker.LOGGING_ID] = '8faa4e0e-d079-4c80-2200-a4a6fc702535'
 
 const tracker = new Tracker (request, logger)
-// tracker.label = 'mySvc/8faa4e0e-d079-4c80-2200-a4a6fc702535'
+// tracker.id = 'mySvc/8faa4e0e-d079-4c80-2200-a4a6fc702535'
 ```
 
 Instead of direct injection, classes using this `events-to-winston`'s feature should define accessor methods like

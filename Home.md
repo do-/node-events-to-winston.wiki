@@ -18,6 +18,7 @@ const {Tracker} = require ('events-to-winston')
 // myEventEmitter [Tracker.LOGGING_PARENT] = someParentObject // with `Tracker.LOGGING_ID` set
 
 const tracker = new Tracker (emitter, logger, {
+//label: `process #${emitter.id}`, 
   events: {
     progress: {
       level: 'info',

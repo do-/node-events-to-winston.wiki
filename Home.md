@@ -50,3 +50,6 @@ By default, is copied from the event name. Or the `message` option can be config
 
 ## `details`
 If the `details` option is configured, it must be a function, called the same way as for `message`. Its result, set as `info.details` is presumed to be an object to be used with advanced formatters.
+
+## `event`
+This property is always set as the copy of the `event`'s name.

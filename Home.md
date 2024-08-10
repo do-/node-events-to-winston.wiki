@@ -19,9 +19,11 @@ const tracker = new Tracker (emitter, logger, {
 //    message: 'progress', // by default, equals to the event name
 //    message: function (payload) {return `${this.id}: ${payload}%`},        // `this` is myEventEmitter
 //    details: function (payload) {return {id: this.id, progress: payload}}, // to set `info.details`
-//    elapsed: true, // to set `info.elapsed`: ms since the `tracker` creation
+//    elapsed: true,       // to set `info.elapsed`: ms since the `tracker` creation
     }
   }
+//, maxPathLength: 100
+//, sep: '/'
 })
 
 ```

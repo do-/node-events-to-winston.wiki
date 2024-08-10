@@ -39,7 +39,7 @@ tracker.listen ()
 // tracker.unlisten ()
 ```
 # Info objects' properties, tracker settings
-As previously stated, for each incoming event mentioned in the configuration, `Tracker` produces an _info object_ according to `winston`'s conventions. This section describes individual properties of these objects.
+As previously stated, for each incoming event mentioned in the configuration, `Tracker` produces an _info object_ according to `winston`'s conventions. This section describes individual properties of these objects and, at the same time, eponymous tracker's options.
 
 ## `level`
 This mandatory property is copied from the `event`'s configuration. Each event may by logged at a fixed level or not logged at all.
@@ -60,3 +60,5 @@ If the `elapsed` option is set for the event, `info.elapsed` is the number of mi
 
 ## `event`
 This property is always set as the copy of the `event`'s name.
+
+# `label` auto discovery

@@ -94,6 +94,10 @@ class MyClass extends EventEmitter {
   }
 }
 ```
+So, when actually creating a `Tracker` instance, the configuration is merged from three sources:
+* the 3rd constructor parameter (if any): highest priority;
+* `emitter.[Tracker.LOGGING_EVENTS]`: filling gaps;
+* finally the hardcoded default error handling (see the previous section), if left undefined.
 
 # `id` auto discovery
 While the tracker's `id` may be set explicitly as a constructor option, it can also be computed based on the observable `emitter`. To make it possible, the `emitter` may publish properties named:

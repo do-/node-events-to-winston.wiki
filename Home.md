@@ -2,7 +2,7 @@
 
 Each `Tracker` object listens to a given `emitter` and transforms incoming events to `winston`'s [_info objects_](https://github.com/winstonjs/winston?tab=readme-ov-file#streams-objectmode-and-info-objects), which are immediately fed to the specified `logger`.
 
-One `logger` can be shared across multiple `Tracker` instances, but each of them must observe its own, distinct `emitter`. Normally, `tacker.id` should be set to some `emitter`'s natural unique key: in this case, the `id` property is added to _info objects_ and may appear in the output, but it's up to the formatter configuration.
+One `logger` can be shared across multiple `Tracker` instances, but each of them must observe its own, unique `emitter`.
 
 # Installation
 ```sh

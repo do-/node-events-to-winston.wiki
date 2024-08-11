@@ -9,7 +9,7 @@ One `logger` can be shared across multiple `Tracker` instances, but each of them
 * `emitter` specific defaults available as its special properties;
 * the hardcoded common default settings.
 
-This way, the `Tracker` class is presumed to fit most applications' needs as is, without any modifications. While it's always possible to make a subclass, it worth considering to achieve the desired effect by modifying the configuration or by using log formatters.
+This way, the `Tracker` class is presumed to be mostly used as is, without any modifications. While it's always possible to make a subclass, it worth considering to achieve the desired effect by modifying the configuration or by using log formatters.
 
 # Installation
 ```sh

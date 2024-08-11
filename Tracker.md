@@ -35,5 +35,11 @@ To prevent memory overrun, the threshold of `this.maxPathLength` (100 by default
 
 For [nullish](https://developer.mozilla.org/en-US/docs/Glossary/Nullish) `this.emitter.[Tracker.LOGGING_ID]`, returns `null`.
 
+## `listen ()`
+For each of `this.events`, creates the appropriate `.listener` (wrapping `this.log`) and registers it to `this.emitter`.
+
 ## `log (event, payload)`
 Invokes `getInfo (event, payload)` and feeds its result to `this.logger`.
+
+## `unlisten ()`
+For each of `this.events`, unregisters the `.listener` from `this.emitter`.

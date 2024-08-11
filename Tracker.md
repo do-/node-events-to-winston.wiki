@@ -23,6 +23,11 @@ The `events` property is then filled with the `getDefaultEvents ()` result.
 ## `getId ()`
 Returns the `id` value to be set in info objects. If the `id` option is not set explicitly, but `this.getPath ()` returns an array, returns its content joined with `this.sep` (`'/'` by default).
 
+## getInfo (event, payload)
+Constructs the [info object](https://github.com/winstonjs/winston?tab=readme-ov-file#streams-objectmode-and-info-objects) for the incoming `event` with the given `payload`.
+
+See the corresponding [section](https://github.com/do-/node-events-to-winston/wiki#info-objects-properties-tracker-settings) for details.
+
 ## `getPath ()`
 Returns the path (aka bread crumbs) based on `[Tracker.LOGGING_ID]` properties of `this.emitter` and his parents recursively up by `[Tracker.LOGGING_PARENT]` references. 
 

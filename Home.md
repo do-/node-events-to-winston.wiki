@@ -4,6 +4,11 @@ Each `Tracker` object listens to a given `emitter` and transforms incoming event
 
 One `logger` can be shared across multiple `Tracker` instances, but each of them must observe its own, unique `emitter`.
 
+`Tracker` is designed to be completely configurable, with 3 the tiered setup:
+* options for the instance creation;
+* `emitter` specific defaults published as special properties;
+* the hardcoded common default settings.
+
 # Installation
 ```sh
 npm install events-to-winston

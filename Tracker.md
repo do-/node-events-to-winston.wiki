@@ -10,3 +10,13 @@ Returns the default events setup used as a base by the constructor. In the base 
   },
 }
 ```
+## `getDefaultOptions ()`
+Returns the default bag of options used as a base by the constructor:
+```js
+{
+  sep: '/',
+  maxPathLength: 100,
+  events: {},
+}
+```
+The `events` property is then filled with the `getDefaultEvents ()` result.

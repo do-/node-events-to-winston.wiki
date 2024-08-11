@@ -21,7 +21,7 @@ Returns the default bag of options used as a base by the constructor:
 ```
 The `events` property is then filled with the `getDefaultEvents ()` result.
 ## `getId ()`
-Returns the `id` value to be set in info objects. Unless the `id` option is set explicitly, constructs one by joining `this.getPath ()` result with `this.sep` (`'/'` by default).
+Returns the `id` value to be set in info objects. If the `id` option is not set explicitly, but `this.getPath ()` returns an array, returns its content joined with `this.sep` (`'/'` by default).
 
 ## `getPath ()`
-Returns the path (aka bread crumbs) based on `[Tracker.LOGGING_ID]` properties of `this.emitter` and his parents recursively up by `[Tracker.LOGGING_PARENT]` references. To prevent memory overrun, the threshold of `this.maxPathLength` (100 by default) is used.
+Returns the path (aka bread crumbs) based on `[Tracker.LOGGING_ID]` properties of `this.emitter` and his parents recursively up by `[Tracker.LOGGING_PARENT]` references. To prevent memory overrun, the threshold of `this.maxPathLength` (100 by default) is used. For [nullish](https://developer.mozilla.org/en-US/docs/Glossary/Nullish) `this.emitter.[Tracker.LOGGING_ID]`, returns `null`.

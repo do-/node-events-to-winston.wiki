@@ -2,6 +2,9 @@
 |Name|Type|Description
 |-|-|-
 |`emitter` | [EventEmitter](https://nodejs.org/docs/latest/api/events.html) | The object to observe
+|`logger` | [winston.logger](https://github.com/winstonjs/winston?tab=readme-ov-file#creating-your-own-logger) | The logger to write into
+
+
 
 
 # Methods

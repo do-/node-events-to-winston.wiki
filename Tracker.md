@@ -1,3 +1,9 @@
+# Properties
+|Name|Type|Description
+|-|-|-
+|`emitter` | [EventEmitter](https://nodejs.org/docs/latest/api/events.html) | The object to observe
+
+
 # Methods
 ## `getDefaultEvents ()`
 Returns the default events setup used as a base by the constructor. In the base implementation, only the `'error'` event is configured:

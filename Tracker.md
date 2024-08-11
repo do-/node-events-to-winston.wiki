@@ -21,4 +21,4 @@ Returns the default bag of options used as a base by the constructor:
 ```
 The `events` property is then filled with the `getDefaultEvents ()` result.
 ## `getPath ()`
-Returns the path (aka bread crumbs) for based on `[Tracker.LOGGING_ID]` properties of `this.emitter` and his parents recursively up by `[Tracker.LOGGING_PARENT]` references. To prevent memory overrun, the threshold of `this.maxPathLength` (100 by default) is used.
+Returns the path (aka bread crumbs) based on `[Tracker.LOGGING_ID]` properties of `this.emitter` and his parents recursively up by `[Tracker.LOGGING_PARENT]` references. To prevent memory overrun, the threshold of `this.maxPathLength` (100 by default) is used.

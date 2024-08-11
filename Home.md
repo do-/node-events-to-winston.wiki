@@ -4,7 +4,7 @@ Each `Tracker` object listens to a given `emitter` and transforms incoming event
 
 One `logger` can be shared across multiple `Tracker` instances, but each of them must observe its own, unique `emitter`.
 
-`Tracker` is designed to be completely configurable, with 3 the tiered setup (implemented via [subclassable-object-merger](https://github.com/do-/node-subclassable-object-merger)):
+`Tracker` is designed to be completely configurable, with 3 the tiered setup (implemented via the [subclassable-object-merger](https://github.com/do-/node-subclassable-object-merger)):
 * unique options set at the instance creation;
 * `emitter` specific defaults available as its special properties;
 * the hardcoded common default settings.

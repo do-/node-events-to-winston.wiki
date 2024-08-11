@@ -2,7 +2,9 @@
 |Name|Type|Description
 |-|-|-
 |`emitter` | [EventEmitter](https://nodejs.org/docs/latest/api/events.html) | The object to observe
+|`events` | Object | Listening [configuration](https://github.com/do-/node-events-to-winston/wiki#info-objects-properties-tracker-settings)
 |`logger` | [winston.logger](https://github.com/winstonjs/winston?tab=readme-ov-file#creating-your-own-logger) | The logger to write into
+|`start` | Number | [Date.now()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now) at the moment of the instance creation
 
 
 

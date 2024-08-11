@@ -119,7 +119,7 @@ const tracker = new Tracker (request, logger)
 // tracker.id = 'mySvc/8faa4e0e-d079-4c80-2200-a4a6fc702535'
 ```
 
-Instead of direct injection, classes using this `events-to-winston`'s feature should define accessor methods like
+Instead of direct injection, classes using this `events-to-winston`'s feature should set the necessary properties in constructors or define accessor methods like
 
 ```js
 class MyService {

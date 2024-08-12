@@ -150,7 +150,8 @@ Along with `info.id`, `info.details` is another [_meta_](https://github.com/wins
 ```js
 get [Tracker.LOGGING_DETAILS] () {
   return {
-    parameters: this.parameters
+    const {parameters} = this
+    return {...super [Tracker.LOGGING_DETAILS], parameters}
   }
 }
 ```

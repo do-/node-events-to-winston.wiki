@@ -154,7 +154,7 @@ get [Tracker.LOGGING_DETAILS] () {
   }
 }
 ```
-Note that `info.details` is added only for events with the `details` option configured:
+Note that `info.details` is set only for events with the `details` option configured:
 ```js
 events: {
   start: {

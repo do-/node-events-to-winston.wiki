@@ -145,3 +145,12 @@ class MyServiceRequest {
 ```
 
 # `details` declaration
+Along with `info.id`, `info.details` is another [_meta_](https://github.com/winstonjs/winston?tab=readme-ov-file#streams-objectmode-and-info-objects) property that may be used to represent some `emitter` internals to be used in advanced formatters. Think query parameters for HTTP requests or parameter sets for SQL statement calls. And, as for the `id` field, emitters can publish the special property which content will appear in `info.details`:
+
+```js
+get [Tracker.LOGGING_DETAILS] () {
+  return {
+    parameters: this.parameters
+  }
+}
+```

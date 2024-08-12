@@ -143,3 +143,5 @@ class MyServiceRequest {
   }
 }
 ```
+
+# `details` declaration

@@ -159,11 +159,11 @@ Note that `info.details` is added only for events with the `details` option conf
 events: {
   start: {
     level: 'info',
-    details: {},
+    details: {},   // emitter[Tracker.LOGGING_DETAILS] will be merged
   },
   finish: {
     level: 'info',
-    elapsed: true, // but no details here
+    elapsed: true, // here, no details at all
   },
 }
 ```

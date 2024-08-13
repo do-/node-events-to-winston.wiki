@@ -160,7 +160,9 @@ Note that `info.details` is set only for events with the `details` option config
 events: {
   start: {
     level: 'info',
-    details: {},   // emitter[Tracker.LOGGING_DETAILS] will be merged
+    details: {               // emitter[Tracker.LOGGING_DETAILS] will used as default...
+//    parameters: undefined, // ...and may be partially overridden
+    },   
   },
   finish: {
     level: 'info',

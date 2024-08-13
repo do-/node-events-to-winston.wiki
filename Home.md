@@ -160,7 +160,7 @@ Note that `info.details` is set only for events with the `details` option config
 events: {
   start: {
     level: 'info',
-    details: {}              // emitter[Tracker.LOGGING_DETAILS] will used as default...
+    details: {}              // emitter[Tracker.LOGGING_DETAILS] will used 1st in Object.assign()...
   },
   notice: {
     level: 'info',
@@ -171,7 +171,7 @@ events: {
   },
   finish: {
     level: 'info',
-    elapsed: true, // here, no details at all
+    elapsed: true,           // here, no details at all
   },
 }
 ```

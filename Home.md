@@ -160,13 +160,13 @@ Note that `info.details` is set only for events with the `details` option config
 events: {
   start: {
     level: 'info',
-    details: {}              // emitter[Tracker.LOGGING_DETAILS] will used 1st in Object.assign()...
+    details: {}              // emitter[Tracker.LOGGING_DETAILS] will be used 1st in Object.assign()...
   },
   notice: {
     level: 'info',
     details: ({where}) => ({               
       where,
-      parameters: undefined, // ...and may be partially overridden
+      parameters: undefined, // ...and may be overridden as needed
     }),   
   },
   finish: {

@@ -15,7 +15,7 @@ Suppose you develop a node.js application:
 * with lots of [`EventEmitter`](https://nodejs.org/docs/latest/api/events.html)s 
 * using [`winston`](https://github.com/winstonjs/winston) for logging.
 
-With mostly standard event names (say `'error'`, `'start'`, `'finish'` etc.), you probably want all basic logging to be done [automatically](https://en.wikipedia.org/wiki/Observer_pattern), without hardcoding every single `logger.log (...)`.
+With mostly standard event names (say `'error'`, `'start'`, `'finish'` etc.), you probably want all basic logging to be done without hardcoding `logger.log (...)` manually.
 
 ## Tracking Lifecycles
 

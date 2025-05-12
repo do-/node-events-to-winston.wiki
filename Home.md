@@ -1,4 +1,14 @@
-`events-to-winston` is a module featuring the [`Tracker`](https://github.com/do-/node-events-to-winston/wiki/Tracker) class: a tool for observing an arbitrary [`EventEmitter`](https://nodejs.org/docs/latest/api/events.html) with a given [`winston`](https://github.com/winstonjs/winston) logger.
+# Long Story Short
+
+Suppose you develop a node.js application with lots of [`EventEmitter`](https://nodejs.org/docs/latest/api/events.html)s using [`winston`](https://github.com/winstonjs/winston) for logging.
+
+With mostly standard event names (say `'error'`, `'start'`, `'finish'` etc.), you probably want all basic logging to be done [automatically](https://en.wikipedia.org/wiki/Observer_pattern), without hardcoding every single `logger.log (...)`.
+
+`events-to-winston` provides a means to do just this: set up an observer listening to events and publishing them as `winston`'s _info objects_.
+
+# In Depth
+
+`events-to-winston` features the [`Tracker`](https://github.com/do-/node-events-to-winston/wiki/Tracker) class: a tool for observing an arbitrary [`EventEmitter`](https://nodejs.org/docs/latest/api/events.html) with a given [`winston`](https://github.com/winstonjs/winston) logger.
 
 Each `Tracker` object listens to a given `emitter` and transforms incoming events to `winston`'s [_info objects_](https://github.com/winstonjs/winston?tab=readme-ov-file#streams-objectmode-and-info-objects), which are immediately fed to the specified `logger`.
 

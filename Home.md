@@ -16,9 +16,7 @@ To address this issue, `events-to-winston` lets developers augment any finite li
 
 ## IDs, Nesting
 
-Logging isolated lifecycles naturally requires using unique identifiers. `events-to-winston` provides an easy way to discover such markers from the observable object's properties or to use values generated _ad hoc_.
-
-
+Logging isolated lifecycles naturally requires using unique identifiers. `events-to-winston` provides an easy way to [discover](#id-auto-discovery) such markers from the observable object's properties or to use values generated _ad hoc_.
 
 # Installation
 ```sh

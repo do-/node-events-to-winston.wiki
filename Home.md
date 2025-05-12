@@ -14,6 +14,12 @@ The native `winston`'s `logform` features the [`ms()`](https://github.com/winsto
 
 To address this issue, `events-to-winston` lets developers augment any finite life `EventEmitter` (e.g. an HTTP request) with a one shot observer object keeping, among other, the moment of its creation and calculating `elapsed` time for necessary events.
 
+## IDs, Nesting
+
+Logging isolated lifecycles naturally requires using unique identifiers. `events-to-winston` provides an easy way to discover such markers from the observable object's properties or to use values generated _ad hoc_.
+
+
+
 # Installation
 ```sh
 npm install events-to-winston

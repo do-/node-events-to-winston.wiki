@@ -6,21 +6,6 @@ With mostly standard event names (say `'error'`, `'start'`, `'finish'` etc.), yo
 
 `events-to-winston` provides a means to do just this: set up an observer listening to events and publishing them as `winston`'s _info objects_.
 
-# In Depth
-
-`events-to-winston` features the [`Tracker`](https://github.com/do-/node-events-to-winston/wiki/Tracker) class: a tool for observing an arbitrary [`EventEmitter`](https://nodejs.org/docs/latest/api/events.html) with a given [`winston`](https://github.com/winstonjs/winston) logger.
-
-Each `Tracker` object listens to a given `emitter` and transforms incoming events to `winston`'s [_info objects_](https://github.com/winstonjs/winston?tab=readme-ov-file#streams-objectmode-and-info-objects), which are immediately fed to the specified `logger`.
-
-One `logger` can be shared across multiple `Tracker` instances, but each of them must observe its own, unique `emitter`.
-
-`Tracker` is designed to be completely configurable, with 3 the tiered setup (implemented via [subclassable-object-merger](https://github.com/do-/node-subclassable-object-merger)):
-* unique options set at the instance creation;
-* `emitter` specific defaults available as its special properties;
-* the hardcoded common default settings.
-
-This way, the `Tracker` class is presumed to be mostly used as is, without any modifications. While it's always possible to make a subclass, it worth considering to achieve the desired effect by modifying the configuration or by using log formatters.
-
 # Installation
 ```sh
 npm install events-to-winston
@@ -59,6 +44,22 @@ tracker.listen ()
 
 // tracker.unlisten ()
 ```
+
+# In Depth
+
+`events-to-winston` features the [`Tracker`](https://github.com/do-/node-events-to-winston/wiki/Tracker) class: a tool for observing an arbitrary [`EventEmitter`](https://nodejs.org/docs/latest/api/events.html) with a given [`winston`](https://github.com/winstonjs/winston) logger.
+
+Each `Tracker` object listens to a given `emitter` and transforms incoming events to `winston`'s [_info objects_](https://github.com/winstonjs/winston?tab=readme-ov-file#streams-objectmode-and-info-objects), which are immediately fed to the specified `logger`.
+
+One `logger` can be shared across multiple `Tracker` instances, but each of them must observe its own, unique `emitter`.
+
+`Tracker` is designed to be completely configurable, with 3 the tiered setup (implemented via [subclassable-object-merger](https://github.com/do-/node-subclassable-object-merger)):
+* unique options set at the instance creation;
+* `emitter` specific defaults available as its special properties;
+* the hardcoded common default settings.
+
+This way, the `Tracker` class is presumed to be mostly used as is, without any modifications. While it's always possible to make a subclass, it worth considering to achieve the desired effect by modifying the configuration or by using log formatters.
+
 # Info objects' properties, tracker settings
 As previously stated, for each incoming event mentioned in the configuration, `Tracker` produces an _info object_ according to `winston`'s conventions. This section describes individual properties of these objects and, at the same time, eponymous tracker's options.
 

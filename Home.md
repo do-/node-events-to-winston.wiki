@@ -107,7 +107,7 @@ If configured, must be a plain [Object](https://developer.mozilla.org/en-US/docs
 If set, this global tracker option is copied into each info object. It's presumed to be some unique ID of the event emitter being observed. Think `winston`'s [`label`](https://github.com/winstonjs/logform?tab=readme-ov-file#label), but local for each observable instance.
 
 ## `elapsed`
-If the `elapsed` option is set for the event, `info.elapsed` is the number of milliseconds since the tracker instance was created.
+If the `elapsed` option is set for the event, `info.elapsed` is the number of milliseconds since the tracker instance was created. To generate `message` values based on the presence of this property, [`formatElapsed`](https://github.com/do-/node-events-to-winston/wiki/formatElapsed) is provided.
 
 ## `event`
 This property is always set as the copy of the `event`'s name.

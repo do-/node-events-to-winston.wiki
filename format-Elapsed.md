@@ -11,10 +11,18 @@ const logger = winston.createLogger (transports: [
       formatElapsed ({
 //      template: '%i ms',                              // default: no need to mention
 //      check: info => true,                            // to suppress additional checks
-//      format: `${info.elapsed} (${info.details.id})`, // custom format, `template` ignored
+//      format: `${info.elapsed} (${info.details.id})`, // example custom format, `template` ignored
       }),
       winston.format.json ()
     )
   }),
 ])
 ```
+When used with `winston.format.combine`, it 
+* looks for the `elapsed` property in the info object,
+* if found, performs the additional `check`, just in case. By default it verifies that:
+  * `message === event` (set by [`Tracker`](https://github.com/do-/node-events-to-winston/wiki/Tracker), left unchanged)
+  * `elapsed` is an integer number
+* with all conditions satisfied, sets `message = format (info)`
+  * by default, using [`util.format ()`](https://nodejs.org/docs/latest/api/util.html#utilformatformat-args) with the `template`
+    * `'% ms'` by default

@@ -12,7 +12,7 @@ With mostly standard event names (say `'error'`, `'start'`, `'finish'` etc.), yo
 
 The native `winston`'s `logform` features the [`ms()`](https://github.com/winstonjs/logform/blob/master/ms.js) format showing the _number of milliseconds <u>since the previous</u> log message_ which appears to be not much useable: when you do some profiling, random error and debug messages can mess up stats easily.
 
-To address this issue, `events-to-winston` lets developers augment any finite life `EventEmitter` (e.g. an HTTP request) with a one shot [observer object](#in-depth) keeping, among other, the moment of its creation and able to calculate `elapsed` times for necessary events.
+To address this issue, `events-to-winston` lets developers augment any finite life `EventEmitter` (e.g. an HTTP request) with a one shot [observer object](#in-depth) keeping, among other, the moment of its creation and able to calculate [`elapsed`](#elapsed) times for necessary events.
 
 ## IDs, Nesting
 

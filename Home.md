@@ -1,10 +1,18 @@
-# Long Story Short
+# Motivation
 
-Suppose you develop a node.js application with lots of [`EventEmitter`](https://nodejs.org/docs/latest/api/events.html)s using [`winston`](https://github.com/winstonjs/winston) for logging.
+## In Essence
+
+Suppose you develop a node.js application:
+* with lots of [`EventEmitter`](https://nodejs.org/docs/latest/api/events.html)s 
+* using [`winston`](https://github.com/winstonjs/winston) for logging.
 
 With mostly standard event names (say `'error'`, `'start'`, `'finish'` etc.), you probably want all basic logging to be done [automatically](https://en.wikipedia.org/wiki/Observer_pattern), without hardcoding every single `logger.log (...)`.
 
-`events-to-winston` provides a means to do just this: set up an observer listening to events and publishing them as `winston`'s _info objects_.
+## Tracking Lifecycles
+
+The native `winston`'s `logform` features the [`ms()`](https://github.com/winstonjs/logform/blob/master/ms.js) format showing the _number of milliseconds <u>since the previous</u> log message_ which appears to be not much useable: when you do some profiling, random error and debug messages can mess up stats easily.
+
+To address this issue, `events-to-winston` lets developers augment any finite life `EventEmitter` (e.g. an HTTP request) with a one shot observer object keeping, among other, the moment of its creation and calculating `elapsed` time for necessary events.
 
 # Installation
 ```sh

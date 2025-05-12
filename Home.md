@@ -1,4 +1,4 @@
-`events-to-winston` is node.js library for writing application logs like this
+`events-to-winston` is node.js library for writing comprehensive logs like this
 ```
 2025-05-04 18:29:23.416 24112/def/e36e8968 > App.doInit {"request":{"type":"app","action":"init"}}
 2025-05-04 18:29:23.418 24112/def/e36e8968 < 4 ms
@@ -27,7 +27,7 @@ To address this issue, `events-to-winston` lets developers augment any finite li
 
 When logging isolated lifecycles , you better use [unique identifiers](#id). `events-to-winston` provides an easy way to [discover](#id-auto-discovery) such markers from the observable object's properties.
 
-And it's trivial to not only read local properties but to walk up the object hierarchy to build logging IDs as comprehensive object paths like `${endpoint.id}/${httpRequest.id}/${sqlStatement.id}`.
+And it's trivial to not only read local properties but to walk up the object hierarchy to build logging IDs as meaningful object paths like `${endpoint.id}/${httpRequest.id}/${sqlStatement.id}`.
 
 # Installation
 ```sh

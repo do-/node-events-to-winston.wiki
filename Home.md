@@ -84,10 +84,10 @@ This is the only mandatory property in the `event`'s configuration. If set as a 
 By default, is copied from the event name. Otherwise, is copied as is or evaluated as a function, like `level`.
 
 ## `details`
-If configured, must be a plain [Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) or a function returning plain objects — the latter is called the same way as for `level` and `message`.
+If configured, must be a plain [Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) or a function returning plain objects — the latter is called the same way as for `level` and `message`. Similar, but not equal to `winston`'s [`metadata`](https://github.com/winstonjs/logform?tab=readme-ov-file#metadata), so named differently to avoid collisions.
 
 ## `id`
-If set, this global tracker option is copied into each info object. It's presumed to be some unique ID of the event emitter being observed.
+If set, this global tracker option is copied into each info object. It's presumed to be some unique ID of the event emitter being observed. Think `winston`'s [`label`](https://github.com/winstonjs/logform?tab=readme-ov-file#label), but local for each observable instance.
 
 ## `elapsed`
 If the `elapsed` option is set for the event, `info.elapsed` is the number of milliseconds since the tracker instance was created.

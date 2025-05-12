@@ -3,7 +3,7 @@
 2025-05-04 18:29:23.416 def/e36e8968 > App.doInit {"request":{"type":"app","action":"init"}}
 2025-05-04 18:29:23.418 def/e36e8968 < 4 ms
 2025-05-04 18:29:24.012 sch/a470d45f > App.doTick {"request":{"type":"app","action":"tick"}}
-2025-05-04 18:29:24.014 sch/a470d45f/80b72428 > Message.doSend {"request":{"type":"message","action":"send","id":"a470d45f-ab10-4332-9a08-39cd3bd564bf"}}
+2025-05-04 18:29:24.014 sch/a470d45f/80b72428 > Message.doSend {"request":{"type":"message","action":"send","id":"a470d45f"}}
 2025-05-04 18:29:24.014 sch/a470d45f/80b72428 < 1 ms
 2025-05-04 18:29:24.014 sch/a470d45f < 5 ms
 ```

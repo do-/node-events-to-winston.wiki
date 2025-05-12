@@ -1,1 +1,1 @@
-1
+[`format/Elapsed`](https://github.com/do-/node-events-to-winston/blob/main/lib/format/Elapsed.js) is a [`winston`'s `logform`](https://github.com/winstonjs/logform) compatible info object formatter.

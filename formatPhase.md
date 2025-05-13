@@ -7,7 +7,7 @@ and optionally prepends `info.sigil` to `info.message`.
 
 | Name | Sigil | Condition | Description |
 | - | - |- |- |
-| `error` | `!` | (see below) | This is an error message
+| `error` | `!` | [see below](#iserror-info) | This is an error message
 | `single` | `*` | `isFirst && isLast` | The only message this `Tracker` ever publishes
 | `first`  | `>` | `isFirst && !isLast` | 1st (but not last) `Tracker`'s message 
 | `last`  | `<` | `!isFirst && isLast` | last (but not 1st) `Tracker`'s message 
@@ -34,6 +34,9 @@ const logger = winston.createLogger (transports: [
 ```
 # Methods 
 
+## `getDefaultOptions ()`
+Returns the object with default options values (see comments in the example above).
+
 ## `getPhase (info)`
 Returns the [phase](#phases) symbolic name for the given info object.
 
@@ -42,3 +45,6 @@ Determines whether `info` is an error message, that is:
 * `info.details` is an `Error` instance;
 * `info.event === 'error'`;
 * `info.level` is one of known `errorLevels`.
+
+## `transform (info)`
+Called by `winston` internals, performs the actual transformation.

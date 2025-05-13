@@ -117,7 +117,7 @@ This property is always set as the copy of the `event`'s name.
 If set, this global tracker option is copied into each info object. It's presumed to be some unique ID of the event emitter being observed. Think `winston`'s [`label`](https://github.com/winstonjs/logform?tab=readme-ov-file#label), but local for each observable instance.
 
 ### `isFirst`
-This calculated property is set to `true` for the first info object created by a `Tracker` instance. Otherwise, absent.
+This property is set to `true` for the first info object created by a `Tracker` instance. Otherwise, absent. Not configurable.
 
 # Default configuration
 A `Tracker` instance may be created without any configuration at all: with only `emitter` and `logger` parameters. In this case, the [`getDefaultEvents ()`](https://github.com/do-/node-events-to-winston/wiki/Tracker#getdefaultevents-) result will be used, that is

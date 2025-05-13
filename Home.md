@@ -116,6 +116,9 @@ This property is always set as the copy of the `event`'s name.
 ### `id`
 If set, this global tracker option is copied into each info object. It's presumed to be some unique ID of the event emitter being observed. Think `winston`'s [`label`](https://github.com/winstonjs/logform?tab=readme-ov-file#label), but local for each observable instance.
 
+### `isLast`
+If this boolean option is configured, it's copied into the info object. If no event has this option set to `true`, then `info.isLast = true` when `elapsed` is set. That means, an event logged with the `elapsed` time should be the last in its lifecycle, but this can be overridden.
+
 ### `isFirst`
 This property is set to `true` for the first info object created by a `Tracker` instance. Otherwise, absent. Not configurable.
 

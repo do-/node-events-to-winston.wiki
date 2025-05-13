@@ -12,3 +12,23 @@ and optionally prepends `info.sigil` to `info.message`.
 | `first`  | `>` | `isFirst && !isLast` | 1st (but not last) `Tracker`'s message 
 | `last`  | `<` | `!isFirst && isLast` | last (but not 1st) `Tracker`'s message 
 | `other`  | `-` | `!isFirst && !isLast` | Some info during the lifecycle
+
+# Usage
+```js
+const winston = require ('winston')
+const {Tracker, formatElapsed} = require ('events-to-winston')
+
+const logger = winston.createLogger (transports: [
+  new transports.Console ({
+    format: winston.format.combine (
+      formatPhase ({
+//      message: true,         // `false` to lease info.message as is and use info.phase, info.sigil later
+//      delimiter: ' '         // used when message: true
+//      sigils: {error: '?'},  // if you want override some
+//      errorLevels: ['carp'], // aside from known 'error', 'warn', 'emerg', 'alert' and 'crit'
+      }),
+      winston.format.json ()
+    )
+  }),
+])
+```

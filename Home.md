@@ -21,7 +21,7 @@ With mostly standard event names (say `'error'`, `'start'`, `'finish'` etc.), yo
 
 The native `winston`'s `logform` features the [`ms()`](https://github.com/winstonjs/logform/blob/master/ms.js) format showing the _number of milliseconds <u>since the previous</u> log message_ which appears to be not much useable: when you do some profiling, random error and debug messages can mess up stats easily.
 
-To address this issue, `events-to-winston` lets developers augment any finite life `EventEmitter` (e.g. an HTTP request) with a one shot [observer object](#in-depth) keeping, among other, the moment of its creation and able to calculate [`elapsed`](#elapsed) times for necessary events.
+To address this issue, `events-to-winston` lets developers augment any finite life `EventEmitter` (e.g. an HTTP request) with a one shot [observer object](#in-depth) keeping, among other, the moment of its creation and able to calculate [`elapsed`](#elapsed) times for necessary events. The corresponding [formatter](https://github.com/do-/node-events-to-winston/wiki/formatElapsed) is included in the package.
 
 ## IDs, Nesting
 
@@ -37,12 +37,13 @@ npm install events-to-winston
 # Usage
 ```js
 const winston = require ('winston')
-const {Tracker, formatElapsed} = require ('events-to-winston')
+const {Tracker, formatElapsed, formatPhase} = require ('events-to-winston')
 
 const logger = winston.createLogger (transports: [
   new transports.Console ({
     format: winston.format.combine (
       formatElapsed (),
+      formatPhase (),
       winston.format.json ()
     )
   }),

@@ -7,6 +7,8 @@ and optionally prepends `info.sigil` to `info.message`.
 
 | Name | Sigil | Condition | Description |
 | - | - |- |- |
+| `error` | `!` | (see below) | This is an error message
 | `single` | `*` | `isFirst && isLast` | The only message this `Tracker` ever publishes
 | `first`  | `>` | `isFirst && !isLast` | 1st (but not last) `Tracker`'s message 
 | `last`  | `<` | `!isFirst && isLast` | last (but not 1st) `Tracker`'s message 
+| `other`  | `-` | `!isFirst && !isLast` | Some info during the lifecycle

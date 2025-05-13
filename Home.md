@@ -17,17 +17,18 @@ Suppose you develop a node.js application:
 
 With mostly standard event names (say `'error'`, `'start'`, `'finish'` etc.), you probably want all basic logging to be done without hardcoding `logger.log (...)` manually.
 
-## Tracking Lifecycles
+## IDs, Nesting
+
+The main purpose of logging is to provide data for exploring incidents' causes. When you deal with lifecycles, having [unique identifiers](#id) is crucial to analyze the history of related events: match error messages with previously reported parameter values etc.
+
+The present module provides an easy way to [discover](#id-auto-discovery) such markers from the observable object's properties. And it's trivial to not only read local properties but to walk up the object hierarchy to build logging IDs as meaningful object paths like `${endpoint.id}/${httpRequest.id}/${sqlStatement.id}`.
+
+## Profiling
 
 The native `winston`'s `logform` features the [`ms()`](https://github.com/winstonjs/logform/blob/master/ms.js) format showing the _number of milliseconds <u>since the previous</u> log message_ which appears to be not much useable: when you do some profiling, random error and debug messages can mess up stats easily.
 
 To address this issue, `events-to-winston` lets developers augment any finite life `EventEmitter` (e.g. an HTTP request) with a one shot [observer object](#in-depth) keeping, among other, the moment of its creation and able to calculate [`elapsed`](#elapsed) times for necessary events. The corresponding [formatter](https://github.com/do-/node-events-to-winston/wiki/formatElapsed) is included in the package.
 
-## IDs, Nesting
-
-When logging isolated lifecycles , you better use [unique identifiers](#id). `events-to-winston` provides an easy way to [discover](#id-auto-discovery) such markers from the observable object's properties.
-
-And it's trivial to not only read local properties but to walk up the object hierarchy to build logging IDs as meaningful object paths like `${endpoint.id}/${httpRequest.id}/${sqlStatement.id}`.
 
 # Installation
 ```sh

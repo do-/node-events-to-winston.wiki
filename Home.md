@@ -94,23 +94,30 @@ This way, the `Tracker` class is presumed to be mostly used as is, without any m
 # Info objects' properties, tracker settings
 As previously stated, for each incoming event mentioned in the configuration, `Tracker` produces an _info object_ according to `winston`'s conventions. This section describes individual properties of these objects and, at the same time, eponymous tracker's options.
 
-## `level`
+## `winston`'s Standard
+
+### `level`
 This is the only mandatory property in the `event`'s configuration. If set as a `string`, it's copied into each info object as is. May be set as as function: in this case, it's called with the event's payload as the argument and the underlying event emitter as `this`.
 
-## `message`
+### `message`
 By default, is copied from the event name. Otherwise, is copied as is or evaluated as a function, like `level`.
 
-## `details`
+## Extra
+
+### `details`
 If configured, must be a plain [Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) or a function returning plain objects — the latter is called the same way as for `level` and `message`. Similar, but not equal to `winston`'s [`metadata`](https://github.com/winstonjs/logform?tab=readme-ov-file#metadata), so named differently to avoid collisions.
 
-## `id`
-If set, this global tracker option is copied into each info object. It's presumed to be some unique ID of the event emitter being observed. Think `winston`'s [`label`](https://github.com/winstonjs/logform?tab=readme-ov-file#label), but local for each observable instance.
-
-## `elapsed`
+### `elapsed`
 If the `elapsed` option is set for the event, `info.elapsed` is the number of milliseconds since the tracker instance was created. To generate `message` values based on the presence of this property, [`formatElapsed`](https://github.com/do-/node-events-to-winston/wiki/formatElapsed) is provided.
 
-## `event`
+### `event`
 This property is always set as the copy of the `event`'s name.
+
+### `id`
+If set, this global tracker option is copied into each info object. It's presumed to be some unique ID of the event emitter being observed. Think `winston`'s [`label`](https://github.com/winstonjs/logform?tab=readme-ov-file#label), but local for each observable instance.
+
+### `isFirst`
+This calculated property is set to `true` for the first info object created by a `Tracker` instance. Otherwise, absent.
 
 # Default configuration
 A `Tracker` instance may be created without any configuration at all: with only `emitter` and `logger` parameters. In this case, the [`getDefaultEvents ()`](https://github.com/do-/node-events-to-winston/wiki/Tracker#getdefaultevents-) result will be used, that is

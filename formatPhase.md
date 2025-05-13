@@ -16,7 +16,7 @@ and optionally prepends `info.sigil` to `info.message`.
 # Usage
 ```js
 const winston = require ('winston')
-const {Tracker, formatElapsed} = require ('events-to-winston')
+const {Tracker, formatPhase} = require ('events-to-winston')
 
 const logger = winston.createLogger (transports: [
   new transports.Console ({

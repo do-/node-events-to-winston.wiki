@@ -25,7 +25,7 @@ The present module provides an easy way to [discover](#id-auto-discovery) such m
 
 ## Tagging Phases
 
-Looking at a running flow of lines depicting some processes' events, you may prefer to clearly see which ones are about starting or finishing or continuing workflow instances. Sure it can be deduced from content, but this module proposes a simple tool making human eyes and brains a bit more comfortable by showing _sigils_: easy remarkable one character tags corresponding to generalized process [phases](https://github.com/do-/node-events-to-winston/wiki/formatPhase): `>` at the beginning, `<` at the end and so on.
+When looking at a running flow of lines depicting some processes' events, you may prefer to clearly see which ones are about starting and finishing workflow instances. For sure, it can be deduced from content, but this module proposes a simple tool making human eyes and brains a bit more comfortable by showing _sigils_: easy remarkable one character tags corresponding to generalized process [phases](https://github.com/do-/node-events-to-winston/wiki/formatPhase): `>` at the beginning, `<` at the end and so on.
 
 ## Profiling
 

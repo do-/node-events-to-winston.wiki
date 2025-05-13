@@ -23,12 +23,15 @@ The main purpose of logging is to provide data for exploring incidents' causes. 
 
 The present module provides an easy way to [discover](#id-auto-discovery) such markers from the observable object's properties. And it's trivial to not only read local properties but to walk up the object hierarchy to build logging IDs as meaningful object paths like `${endpoint.id}/${httpRequest.id}/${sqlStatement.id}`.
 
+## Tagging Phases
+
+Looking at a running flow of lines depicting some processes' events, you may prefer to clearly see which ones are about starting or ending or continuing workflow instances. Sure it can be deduced from content, but this module proposes a simple tool making human eyes and brains a bit more comfortable by showing _sigils_: easy remarkable one character tags corresponding to generalized process [phases](https://github.com/do-/node-events-to-winston/wiki/formatPhase): `>` at the beginning start, `<` at the end and so on.
+
 ## Profiling
 
 The native `winston`'s `logform` features the [`ms()`](https://github.com/winstonjs/logform/blob/master/ms.js) format showing the _number of milliseconds <u>since the previous</u> log message_ which appears to be not much useable: when you do some profiling, random error and debug messages can mess up stats easily.
 
 To address this issue, `events-to-winston` lets developers augment any finite life `EventEmitter` (e.g. an HTTP request) with a one shot [observer object](#in-depth) keeping, among other, the moment of its creation and able to calculate [`elapsed`](#elapsed) times for necessary events. The corresponding [formatter](https://github.com/do-/node-events-to-winston/wiki/formatElapsed) is included in the package.
-
 
 # Installation
 ```sh

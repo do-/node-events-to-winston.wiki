@@ -32,3 +32,9 @@ const logger = winston.createLogger (transports: [
   }),
 ])
 ```
+# Methods 
+## `isError (info)`
+Determines whether `info` is an error message, that is:
+* `info.details` is an `Error` instance;
+* `info.event === 'error'`;
+* `info.level` is one of known `errorLevels`.

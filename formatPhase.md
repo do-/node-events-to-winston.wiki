@@ -4,6 +4,9 @@
 and optionally prepends `info.sigil` to `info.message`.
 
 # Phases
+
 | Name | Sigil | Condition | Description |
-| - | - |- |
-| `first` | `>` | `isFirst && !isLast` | 1st `Tracker`'s message 
+| - | - |- |- |
+| `single` | `*` | `isFirst && isLast` | The only message this `Tracker` ever publishes
+| `first`  | `>` | `isFirst && !isLast` | 1st (but not last) `Tracker`'s message 
+| `last`  | `<` | `!isFirst && isLast` | last (but not 1st) `Tracker`'s message 

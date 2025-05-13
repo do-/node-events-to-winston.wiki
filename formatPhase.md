@@ -33,6 +33,10 @@ const logger = winston.createLogger (transports: [
 ])
 ```
 # Methods 
+
+## `getPhase (info)`
+Returns the [phase](#phases) symbolic name for the given info object.
+
 ## `isError (info)`
 Determines whether `info` is an error message, that is:
 * `info.details` is an `Error` instance;

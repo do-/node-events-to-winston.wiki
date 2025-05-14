@@ -49,3 +49,6 @@ For a given bag of `format/Details` constructor options, returns the `replacer` 
 If `info.details` is not null, stringifies it and appends the result to `info.message` after the `delimiter`.
 
 Returns the adjusted `info` object.
+# Local Static Functions
+## `checkArray (a)`
+For a given array of strings and/or RegExps `a`, returns the functions that returns a boolean value meaning whether its only argument equals some string or matches some RegExp provided.

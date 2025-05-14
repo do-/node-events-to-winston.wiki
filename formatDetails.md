@@ -17,12 +17,12 @@ const logger = winston.createLogger (transports: [
 //      delimiter: ' '              // inserted between .message and .details
 //      stringify: {},              // options for stringify.configure()
 
-//      mask: 'password',                  // to hide one key only
-//      mask: /^passw/i,                   // to hide matching keys
-//      mask: ['login', /^passw/i],        // same, with logical OR
+//      mask: 'password',                  // to hide just one key
+//      mask: /^passw/i,                   // to hide all matching keys
+//      mask: ['login', /^passw/i],        // same as above, logical OR
 //      mask: k => k.startsWith ('passw'), // custom function
 //      mask: {
-//        keys: /* any of above options*/,
+//        keys: /* any of the above options*/,
 //        value: '******',                 // print this instead of hiding properties
 //      }
 
@@ -35,3 +35,6 @@ const logger = winston.createLogger (transports: [
   }),
 ])
 ```
+# Methods 
+## `adjustMask (o)`
+For any given form of the `mask` option (see examples), return its complete representation: a `{keys, value}` object with `function` valued `keys`.

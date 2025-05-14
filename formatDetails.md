@@ -15,6 +15,7 @@ const logger = winston.createLogger (transports: [
       formatDetails ({
 
 //      delimiter: ' '              // inserted between .message and .details
+//      maxLength: 50,              // anything longer will be cut
 //      stringify: {},              // options for stringify.configure()
 
 //      mask: 'password',                  // to hide just one key

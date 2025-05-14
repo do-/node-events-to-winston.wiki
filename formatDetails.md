@@ -38,3 +38,9 @@ const logger = winston.createLogger (transports: [
 # Methods 
 ## `adjustMask (o)`
 For any given form of the `mask` option (see examples), return its complete representation: a `{keys, value}` object with `function` valued `keys`.
+
+## `getReplacer (o)`
+For a given bag of `format/Details` constructor options, returns the `replacer` to be used:
+* if the `replacer` option is present (may be null), it's returned;
+* if `mask` is set, `adjustMask ()` is called and the resulting `{keys, value}` is used;
+* the default static `isPassword` is returned otherwise.

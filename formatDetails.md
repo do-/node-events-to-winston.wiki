@@ -45,6 +45,10 @@ As for the native `json()`, the application developer can provide the [`replacer
 
 One good reason for using the `replacer` when formatting logs is to hide sensitive data. For that case, `format/Details` provides an option to generate the basic `replacer` by the `mask` template instead of coding one by hand. By default, all `passw...` properties are hidden.
 
+Above this, the generated `replacer` detects `{type: 'Buffer', data: [...]}` objects and, converts them back to Buffer instances and then to Base64 strings. The latter can be altered via the `encoding` option: it can be set to a valid encoding name (`'hex'` looks like the only viable alternative here) or to a custom function. Particulary:
+* `encoding: _ => '[Buffer]'` replaces all Buffer instances with a fixed constant;
+* `encoding: _ => undefined` suppresses logging binary data completely.
+
 # Methods 
 ## `adjustMask (o)`
 For any given form of the `mask` option (see examples), return its complete representation: a `{keys, value}` object with `function` valued `keys`.

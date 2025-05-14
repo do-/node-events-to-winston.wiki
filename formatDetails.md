@@ -1,9 +1,5 @@
 [`format/Details`](https://github.com/do-/node-events-to-winston/blob/main/lib/format/Details.js) is a [`winston`'s `logform`](https://github.com/winstonjs/logform) compatible info object formatter that appends JSON stringified `info.details` (if defined) to the `info.message`.
 
-The serialization is done by the means of [`safe-stable-stringify`](https://github.com/BridgeAR/safe-stable-stringify?tab=readme-ov-file#safe-stable-stringify), as in `winston`'s own [`json()`](https://github.com/winstonjs/logform?tab=readme-ov-file#json) format.
-
-And, as for the native `json()`, the application developer can provide the [`replacer`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify#the_replacer_parameter) function. The main reason for using the `replacer` when formatting logs appears to be to hide sensitive data. For that case, `format/Details` provides an option to generate the `replacer` by template instead of coding one by hand. By default, all `passw...` properties are hidden.
-
 # Usage
 ```js
 const winston = require ('winston')
@@ -42,6 +38,13 @@ const logger = winston.createLogger (transports: [
   }),
 ])
 ```
+
+The serialization is done by the means of [`safe-stable-stringify`](https://github.com/BridgeAR/safe-stable-stringify?tab=readme-ov-file#safe-stable-stringify), as in `winston`'s own [`json()`](https://github.com/winstonjs/logform?tab=readme-ov-file#json) format.
+
+And, as for the native `json()`, the application developer can provide the [`replacer`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify#the_replacer_parameter) function. 
+
+One good reason for using the `replacer` when formatting logs appears to be to hide sensitive data. For that case, `format/Details` provides an option to generate the `replacer` by template instead of coding one by hand. By default, all `passw...` properties are hidden.
+
 # Methods 
 ## `adjustMask (o)`
 For any given form of the `mask` option (see examples), return its complete representation: a `{keys, value}` object with `function` valued `keys`.

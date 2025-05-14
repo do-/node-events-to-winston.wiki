@@ -23,7 +23,11 @@ The main purpose of logging is to provide data for exploring incidents' causes. 
 
 The present module provides an easy way to [discover](#id-auto-discovery) such markers from the observable object's properties. And it's trivial to not only read local properties but to walk up the object hierarchy to build logging IDs as meaningful object paths like `${endpoint.id}/${httpRequest.id}/${sqlStatement.id}`.
 
-## Tagging Phases
+## Exposing Business Data
+
+To register events automatically is great, but still this has little sense without showing what exactly these events are about. For an AJAX request, you want the path and the body, for a SQL statement — the source and parameters and so on.
+
+## Tagging Process Phases
 
 When looking at a running flow of lines depicting some processes' events, you may prefer to clearly see which ones are about starting and finishing workflow instances. For sure, it can be deduced from content, but this module proposes a simple tool making human eyes and brains a bit more comfortable by showing _sigils_: easy remarkable one character tags corresponding to generalized process [phases](https://github.com/do-/node-events-to-winston/wiki/formatPhase): `>` at the beginning, `<` at the end and so on.
 

@@ -17,7 +17,8 @@ const logger = winston.createLogger (transports: [
 //      delimiter: ' '              // inserted between .message and .details
 
 //      ellipsis: '...'             // or you may prefer '…'
-//      maxLength: 50,              // anything longer will be cut, then `ellipsis` appended
+//      maxLength: 50,              // any longer string will be cut, `ellipsis` appended
+                                    // `Infinity` value allowed
 
 //      stringify: {},              // options for stringify.configure()
 

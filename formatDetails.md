@@ -39,9 +39,9 @@ const logger = winston.createLogger (transports: [
 ])
 ```
 
-The serialization is done by the means of [`safe-stable-stringify`](https://github.com/BridgeAR/safe-stable-stringify?tab=readme-ov-file#safe-stable-stringify), as in `winston`'s own [`json()`](https://github.com/winstonjs/logform?tab=readme-ov-file#json) format.
+The serialization is done by the means of [`safe-stable-stringify`](https://github.com/BridgeAR/safe-stable-stringify?tab=readme-ov-file#safe-stable-stringify), as in `winston`'s own [`json()`](https://github.com/winstonjs/logform?tab=readme-ov-file#json) format, but with arbitrary parameters settable via the `stringify` option.
 
-And, as for the native `json()`, the application developer can provide the [`replacer`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify#the_replacer_parameter) function. 
+As for the native `json()`, the application developer can provide the [`replacer`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify#the_replacer_parameter) function. Though, with `format/Details`, the effective `replacer` is normally generated or, at least, adjusted, unless explicitly set to `null`.
 
 One good reason for using the `replacer` when formatting logs appears to be to hide sensitive data. For that case, `format/Details` provides an option to generate the `replacer` by template instead of coding one by hand. By default, all `passw...` properties are hidden.
 

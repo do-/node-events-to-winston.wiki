@@ -58,4 +58,5 @@ Returns `true` if `s` is a string beginning with
 * `'PASSW'`, 
 * `'Passw'` or 
 * `'passw'`; 
+
 `false` otherwise.

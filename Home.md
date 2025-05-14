@@ -1,4 +1,4 @@
-`events-to-winston` is node.js library for writing comprehensive logs like this
+`events-to-winston` is a node.js library for writing comprehensive logs like this
 ```
 2025-05-04 18:29:23.416 def/e36e8968 > App.doInit {"request":{"type":"app","action":"init"}}
 2025-05-04 18:29:23.418 def/e36e8968 < 4 ms
@@ -25,12 +25,13 @@ The present module provides an easy way to [discover](#id-auto-discovery) such m
 
 ## Exposing Business Data
 
-To register events automatically is great, but still this has little sense without showing what exactly these events are about. For an AJAX request, you want the path and the body, for a SQL statement — the source and parameters and so on. All [`details`](#details) like this are easily configured to appear in _info objects_.
+Automatic event recording is great, but has little meaning without showing what exactly these events are about. For an AJAX request, you want the path and the body, for a SQL statement — the source and all parameters, and so on. All [`details`](#details) like this are easily configured to appear in _info objects_.
 
-And they are available to use with ['printf'](https://github.com/winstonjs/logform?tab=readme-ov-file#printf) or likes, but here come some pesky problems:
-* you want JSON, but [`JSON.stringify()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) may throw errors;
+They are available to use with ['printf'](https://github.com/winstonjs/logform?tab=readme-ov-file#printf) or likes, but here come some pesky problems:
+* it's obvious to print it as JSON, but [`JSON.stringify()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) may throw errors;
 * some values happen to be megabytes long — and, unlike short IDs, they are barely valuable for analysis;
-* there are sensitive parameters (e.g. passwords) that must absolutely never appear in any log.
+* `Buffers`'s [`toJSON ()`](https://nodejs.org/docs/latest/api/buffer.html#buftojson) output is very lengthy and hardly readable while binary data make little to no sense in logs;
+* there are sensitive parameters (e.g. passwords) that must be absolutely never recorded.
 
 To better cope with these annoyances, a special [formatter](https://github.com/do-/node-events-to-winston/wiki/formatDetails) is provided.
 

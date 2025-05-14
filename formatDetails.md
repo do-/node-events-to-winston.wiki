@@ -54,4 +54,8 @@ Returns the adjusted `info` object.
 For a given array of strings and/or RegExps `a`, returns the functions that returns a boolean value meaning whether its only argument equals some string or matches some RegExp provided.
 
 ## `isPassword (s)`
-Returns `true` if `s` is a string beginning with `'PASSW'`, `'Passw'` or `'passw'`; `false` otherwise.
+Returns `true` if `s` is a string beginning with 
+* `'PASSW'`, 
+* `'Passw'` or 
+* `'passw'`; 
+`false` otherwise.

@@ -46,10 +46,11 @@ const {Tracker, formatDetails, formatElapsed, formatPhase} = require ('events-to
 const logger = winston.createLogger (transports: [
   new transports.Console ({
     format: winston.format.combine (
+      winston.format.timestamp ({format: 'YYYY-MM-DD HH:mm:ss.SSS'}),
       formatElapsed (),
       formatPhase (),
       formatDetails (),
-      winston.format.json ()
+      winston.format.printf (info => `${info.timestamp} ${info.id} ${info.message}`)
     )
   }),
 ])

@@ -32,7 +32,7 @@ And they are available to use with ['printf'](https://github.com/winstonjs/logfo
 * some values happen to be megabytes long — and, unlike short IDs, they are barely valuable for analysis;
 * there are sensitive parameters (e.g. passwords) that must absolutely never appear in any log.
 
-To better cope with those annoyances, a special [formatter](https://github.com/do-/node-events-to-winston/wiki/formatDetails) is provided.
+To better cope with these annoyances, a special [formatter](https://github.com/do-/node-events-to-winston/wiki/formatDetails) is provided.
 
 ## Tagging Process Phases
 

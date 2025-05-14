@@ -1,0 +1,1 @@
+[`format/Details`](https://github.com/do-/node-events-to-winston/blob/main/lib/format/Details.js) is a [`winston`'s `logform`](https://github.com/winstonjs/logform) compatible info object formatter that appends JSON stringified `info.details` to the `info.message`.

@@ -20,6 +20,8 @@ const logger = winston.createLogger (transports: [
 //      maxLength: 50,              // any longer string will be cut, `ellipsis` appended
                                     // `Infinity` value allowed
 
+//      encoding: 'base64'          // `Buffer` => `String` functions are allowed too, e.g. `_ => undefined`
+
 //      stringify: {},              // options for stringify.configure()
 
 //      mask: 'password',                  // to hide just one key

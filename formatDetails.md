@@ -44,3 +44,8 @@ For a given bag of `format/Details` constructor options, returns the `replacer` 
 * if the `replacer` option is present (may be null), it's returned;
 * if `mask` is set, `adjustMask ()` is called and the resulting `{keys, value}` is used;
 * the default static `isPassword` is returned otherwise.
+
+## `transform (info)`
+If `info.details` is not null, stringifies it and appends the result to `info.message` after the `delimiter`.
+
+Returns the adjusted `info` object.

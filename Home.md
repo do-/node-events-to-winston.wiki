@@ -25,7 +25,13 @@ The present module provides an easy way to [discover](#id-auto-discovery) such m
 
 ## Exposing Business Data
 
-To register events automatically is great, but still this has little sense without showing what exactly these events are about. For an AJAX request, you want the path and the body, for a SQL statement — the source and parameters and so on.
+To register events automatically is great, but still this has little sense without showing what exactly these events are about. For an AJAX request, you want the path and the body, for a SQL statement — the source and parameters and so on. All [`details`](#details) like this are easily configured to appear in _info objects_.
+
+But when it comes to formatting, here come some pesky problems:
+* you want JSON, but [`JSON.stringify()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) may throw errors;
+* there are sensitive parameters (e.g. passwords) that must never appear in any log.
+
+To better cope with those annoyances, a special [formatter](https://github.com/do-/node-events-to-winston/wiki/formatDetails) is provided.
 
 ## Tagging Process Phases
 

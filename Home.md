@@ -41,13 +41,14 @@ npm install events-to-winston
 # Usage
 ```js
 const winston = require ('winston')
-const {Tracker, formatElapsed, formatPhase} = require ('events-to-winston')
+const {Tracker, formatDetails, formatElapsed, formatPhase} = require ('events-to-winston')
 
 const logger = winston.createLogger (transports: [
   new transports.Console ({
     format: winston.format.combine (
       formatElapsed (),
       formatPhase (),
+      formatDetails (),
       winston.format.json ()
     )
   }),

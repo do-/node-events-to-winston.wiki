@@ -16,11 +16,11 @@ Suppose you develop a node.js application:
 * using [`winston`](https://github.com/winstonjs/winston) for logging.
 
 Months after the code is frozen and deployed on a production environment, you have to quickly answer questions like
-* why such and such operation slowed down?
-* what was the cause of the crash at that date, time?
-* why that screen shows X instead of supposed Y?
+* why did that operation slow down?
+* at that precise moment, what was the cause of the crash?
+* why does that screen show X instead of expected Y?
 
-You probably want all necessary logging to be done by event listeners, instead of random manually coded `logger.log (...)` calls.
+You probably want all necessary logging to be done by event listeners in and of itself, instead of random manually coded `logger.log (...)` calls.
 
 ## IDs, Nesting
 

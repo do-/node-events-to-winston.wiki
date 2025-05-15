@@ -16,9 +16,9 @@ Suppose you develop a node.js application:
 * using [`winston`](https://github.com/winstonjs/winston) for logging.
 
 Months after the code is frozen and deployed on a production environment, you have to quickly answer questions like
-* why such and such operation slowed down;
-* what was the cause of the crash at that date, time;
-* why that screen shows X instead of supposed Y.
+* why such and such operation slowed down?
+* what was the cause of the crash at that date, time?
+* why that screen shows X instead of supposed Y?
 
 You probably want all necessary logging to be done by event listeners, instead of random manually coded `logger.log (...)` calls.
 

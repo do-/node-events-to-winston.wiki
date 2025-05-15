@@ -31,7 +31,8 @@ They are available to use with ['printf'](https://github.com/winstonjs/logform?t
 * it's obvious to print it as JSON, but [`JSON.stringify()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) may throw errors;
 * some values happen to be megabytes long — and, unlike short IDs, they are barely valuable for analysis;
 * `Buffers`'s [`toJSON ()`](https://nodejs.org/docs/latest/api/buffer.html#buftojson) output is very lengthy and hardly readable while binary data make little to no sense in logs;
-* there are sensitive parameters (e.g. passwords) that must be never recorded at all.
+* dumps of [streams](https://nodejs.org/docs/latest/api/stream.html) and other system internals hamper reading logs even more;
+* some short, but sensitive strings (e.g. passwords) must be never recorded at all.
 
 To better cope with these annoyances, a special [formatter](https://github.com/do-/node-events-to-winston/wiki/formatDetails) is provided.
 

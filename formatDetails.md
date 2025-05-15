@@ -46,9 +46,11 @@ As for the native `json()`, the application developer can provide the [`replacer
 
 One good reason for using the `replacer` when formatting logs is to hide sensitive data. For that case, `format/Details` provides an option to generate the basic `replacer` by the `mask` template instead of coding one by hand. By default, all `passw...` properties are hidden.
 
-Above this, the generated `replacer` detects `Buffers`'s [`toJSON ()`](https://nodejs.org/docs/latest/api/buffer.html#buftojson) results (special `{type: 'Buffer', data: [...]}` objects), converts them back to Buffer instances and then to [Base64](https://datatracker.ietf.org/doc/html/rfc4648#section-4) strings. The latter can be altered via the `encoding` option: it can be set to a valid encoding name (`'hex'` looks like the only viable alternative here) or to a custom function. Particulary:
+Next, the generated `replacer` detects `Buffers`'s [`toJSON ()`](https://nodejs.org/docs/latest/api/buffer.html#buftojson) results (special `{type: 'Buffer', data: [...]}` objects), converts them back to Buffer instances and then to [Base64](https://datatracker.ietf.org/doc/html/rfc4648#section-4) strings. The latter can be altered via the `encoding` option: it can be set to a valid encoding name (`'hex'` looks like the only viable alternative here) or to a custom function. Particulary:
 * `encoding: _ => '[Buffer]'` replaces all Buffer instances with a fixed constant;
 * `encoding: _ => undefined` suppresses logging binary data completely.
+
+Above this, object values are tested with `instanceof` for each of `hideClasses` (`[EventEmitter]` by default), matched vales are hidden from output by returning `undefined`. The reason behind this is that `EventEmitter` derived classes, e.g. [streams](https://nodejs.org/docs/latest/api/stream.html), are considered system internals, not business objects. To display properties of some custom `EventEmitter`, you better mention them directly in the `details` configuration. Overriding `hideClasses` is another option.
 
 Finally, each string representing a value is checked for size, and those longer than `maxLength` (`50` by default) is truncated. Administrators might have really odd reasons to lift this restriction, but, just in case, `maxLength: Infinity` will do.
 

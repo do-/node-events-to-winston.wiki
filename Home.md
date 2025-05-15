@@ -32,7 +32,7 @@ They are available to use with ['printf'](https://github.com/winstonjs/logform?t
 * text values happen to be megabytes long — and, unlike short IDs, they are barely valuable for analysis (verbatim copies of SOAP messages and the likes must be stored elsewhere);
 * `Buffers`'s [`toJSON ()`](https://nodejs.org/docs/latest/api/buffer.html#buftojson) output is lossless, but lengthy and hardly readable while binary data make little to no sense in application logs;
 * dumps of [streams](https://nodejs.org/docs/latest/api/stream.html) and other system internals make reading logs even more difficult;
-* some short, but sensitive strings (e.g. passwords) must be never recorded at all.
+* some short, but [sensitive](https://github.com/cabinjs/sensitive-fields/blob/master/index.json) strings (e.g. passwords) must be never recorded at all.
 
 To better cope with these annoyances, a special [formatter](https://github.com/do-/node-events-to-winston/wiki/formatDetails) is provided.
 

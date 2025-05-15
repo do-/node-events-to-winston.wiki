@@ -30,7 +30,7 @@ The present module provides an easy way to [discover](#id-auto-discovery) such m
 
 ## Exposing Business Data
 
-Automatic event recording is great, but has little meaning without showing what exactly these events are about. For an AJAX request, you want the path and the body, for a SQL statement — the source and all parameters, and so on. All [`details`](#details) like this are easily configured to appear in _info objects_.
+Automatic event recording is great, but has little meaning without showing what exactly these events are about. For an AJAX request, you want the path and the body, for a database call — the SQL text and parameter values, and so on. All [`details`](#details) like this are easily configured to appear in _info objects_.
 
 They are available to use with ['printf'](https://github.com/winstonjs/logform?tab=readme-ov-file#printf) or likes, but here come some pesky problems:
 * it's obvious to print it as JSON, but [`JSON.stringify()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) may throw errors;

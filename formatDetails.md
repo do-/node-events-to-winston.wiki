@@ -49,7 +49,7 @@ Above this, the generated `replacer` detects `{type: 'Buffer', data: [...]}` obj
 * `encoding: _ => '[Buffer]'` replaces all Buffer instances with a fixed constant;
 * `encoding: _ => undefined` suppresses logging binary data completely.
 
-Finally, each string depicting a value is checked for size, and those longer than `maxLength` (`50` by default) are truncated.
+Finally, each string representing a value is checked for size, and those longer than `maxLength` (`50` by default) are truncated. Administrators might have really odd reasons to lift this restriction, but, just in case, `Infinity` is accepted as this option value.
 
 # Methods 
 ## `adjustMask (o)`

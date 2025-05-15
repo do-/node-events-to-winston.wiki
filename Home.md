@@ -34,7 +34,8 @@ Automatic event recording is great, but has little meaning without showing what 
 
 They are available to use with ['printf'](https://github.com/winstonjs/logform?tab=readme-ov-file#printf) or likes, but here come some pesky problems:
 * it's obvious to print it as JSON, but [`JSON.stringify()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) may throw errors;
-* text values happen to be megabytes long — and, unlike short IDs, they are barely valuable for analysis (verbatim copies of SOAP messages and the likes must be stored elsewhere);
+* text values happen to be megabytes long — and, unlike short IDs, they are barely valuable for analysis;
+  * verbatim copies of SOAP messages etc. must be stored elsewhere;
 * `Buffers`'s [`toJSON ()`](https://nodejs.org/docs/latest/api/buffer.html#buftojson) output is lossless, but lengthy and hardly readable while binary data make little to no sense in application logs;
 * dumps of [streams](https://nodejs.org/docs/latest/api/stream.html) and other system internals make reading logs even more difficult;
 * some short, but [sensitive](https://github.com/cabinjs/sensitive-fields/blob/master/index.json) strings (e.g. passwords) must be never recorded at all.

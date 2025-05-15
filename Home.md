@@ -20,7 +20,7 @@ Months after the code is frozen and deployed on a production environment, you ha
 * what was the cause of the crash at that date, time;
 * why that screen shows X instead of supposed Y.
 
-With mostly standard event names (say `'error'`, `'start'`, `'finish'` etc.), you probably want all necessary logging to be done without hardcoding any `logger.log (...)` manually.
+You probably want all necessary logging to be done without hardcoding any `logger.log (...)` manually.
 
 ## IDs, Nesting
 

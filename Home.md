@@ -20,7 +20,7 @@ Months after the code is frozen and deployed on a production environment, you ha
 * at that precise moment, what was the cause of the crash?
 * why does that screen show X while Y is expected?
 
-You probably want all necessary logging to be done by event listeners in and of itself, instead of random manually coded `logger.log (...)` calls. A configurable class for such listeners is provided by `events-to-winston`, with the addition of some optional formatters.
+You probably want all necessary logging to be done by event listeners in and of itself, instead of random manually coded `logger.log (...)` calls. A configurable class for such listeners is provided by `events-to-winston`, with the addition of some suitable formatters.
 
 ## IDs, Nesting
 

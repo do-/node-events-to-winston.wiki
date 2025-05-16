@@ -131,7 +131,7 @@ By default, is copied from the event name. Otherwise, is copied as is or evaluat
 ## Extra
 
 ### `details`
-If configured, must be a plain [Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) or a function returning plain objects — the latter is called the same way as for `level` and `message`. Similar, but not equal to `winston`'s [`metadata`](https://github.com/winstonjs/logform?tab=readme-ov-file#metadata), so named differently to avoid collisions.
+If configured, must be a plain [Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) or a function returning plain objects — the latter is called the same way as for `level` and `message`. Similar, but different from `winston`'s [`metadata`](https://github.com/winstonjs/logform?tab=readme-ov-file#metadata). [`formatDetails`](https://github.com/do-/node-events-to-winston/wiki/formatDetails) is recommended for serialization.
 
 ### `elapsed`
 If the `elapsed` option is set for the event, `info.elapsed` is the number of milliseconds since the tracker instance was created. To generate `message` values based on the presence of this property, [`formatElapsed`](https://github.com/do-/node-events-to-winston/wiki/formatElapsed) is provided.

@@ -18,7 +18,7 @@ Suppose you develop a node.js application:
 Months after the code is frozen and deployed on a production environment, you have to quickly answer questions like
 * why did that operation slow down?
 * at that precise moment, what was the cause of the crash?
-* why does that screen show X instead of expected Y?
+* why does that screen show X while Y is expected?
 
 You probably want all necessary logging to be done by event listeners in and of itself, instead of random manually coded `logger.log (...)` calls.
 
